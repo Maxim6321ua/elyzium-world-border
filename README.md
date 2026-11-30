@@ -1,45 +1,45 @@
 # World Border — Elyzium
 
+**English** · [Українська](README.uk.md)
+
 Invisible wall at the ocean edge: the last water chunk is visible but you can't swim past it.
 
-> 🇺🇦 Невидима стіна на краю океану: крайній чанк води видно, але за нього не заплисти
-
-Part of the **Elyzium Network** plugin set by Timoxa Craft Studio (Minecraft Bedrock, [Endstone](https://github.com/EndstoneMC/endstone)).
-
 ## Features
-- see description above
+- Invisible wall at the ocean edge: the last water chunk is visible but you can't swim past it.
 
-## Install
-1. Download `endstone_world_border-1.0.0-py3-none-any.whl` from the latest **Release** of this repo.
-2. Put the `.whl` file into the `plugins/` folder of your Endstone server.
-3. Restart the server. The config appears in `plugins/world_border/config.toml` (the plugin data folder) on first start.
+## Installation
+1. Open **Releases** on the right and download **`endstone_world_border-1.0.0-py3-none-any.whl`** from the latest release.
+2. Copy the `.whl` file into the `plugins/` folder of your [Endstone](https://github.com/EndstoneMC/endstone) server.
+3. Restart the server. In the console you should see `Enabling world_border`.
 
-Requirements: Endstone 0.11+, Bedrock Dedicated Server 1.26.60+, Python 3.10+.
+**Requirements:** Endstone 0.11 or newer, Bedrock Dedicated Server 1.26.60+, Python 3.10+.
 
-### Works with
-- none
+### Other Elyzium plugins
+- No other plugins needed.
 
 ## Commands
-- `/border status`
-- `/border apply`
-- `/border clear`
-- `/border water`
+| Command | What it does | Usage |
+|---|---|---|
+| `/border` | Invisible world border | `/border status`<br>`/border apply`<br>`/border clear`<br>`/border water` |
 
 ## Permissions
-| Permission | Description | Default |
+| Permission | Gives | Default |
 |---|---|---|
-| `world_border.admin` | Поставити або прибрати стіну на краю світу | False |
+| `world_border.admin` | Place or remove the world border wall | nobody (grant it) |
+
+Grant permissions with any permission plugin (on Elyzium: [elyzium-ranks](https://github.com/Maxim6321ua/elyzium-ranks), `/rank`).
+
+## Configuration
+The default config is `src/endstone_world_border/config.toml`; on first start it is copied to `plugins/world_border/config.toml` in the server folder (edit it there, then restart). Comments in the file are in Ukrainian. Top-level sections/options: `min_x`, `max_x`, `min_z`, `max_z`, `min_y`, `max_y`.
 
 ## Languages
-Texts are lang keys `ely.*`: Ukrainian for players whose game is in Ukrainian, English for everyone else. Server-side texts come from the bundled `lang.json`; forms and chat texts sent as translatable keys need the **Elyzium Texts** resource pack (repo `elyzium-i18n`, or the `elyzium-leaderboards-pack` RP).
+Every text is a lang key `ely.*`: players whose game is in Ukrainian see Ukrainian, everyone else sees English. Server-side texts use the `lang.json` bundled in the wheel. Forms and translatable chat messages are translated by the client, so install the **Elyzium Texts** resource pack from [elyzium-i18n](https://github.com/Maxim6321ua/elyzium-i18n) (without it players see raw keys like `ely.arena.title`).
 
-
-## Build from source
+## Building from source
 ```bash
 pip install build
-python -m build --wheel
+python -m build --wheel   # the wheel appears in dist/
 ```
-The wheel is written to `dist/`.
 
 ---
-Private repository of Timoxa Craft Studio. Version 1.0.0.
+Private repository of Timoxa Craft Studio (TCS). Part of the Elyzium Network plugin set.
